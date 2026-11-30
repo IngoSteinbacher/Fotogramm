@@ -6,25 +6,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fotogramm</title>
 
+    <script src="./JS/script.js" defer></script>
 
     <link rel="stylesheet" href="./styles/variables.css">
     <link rel="stylesheet" href="./styles/basic.css">
     <link rel="stylesheet" href="./styles/font.css">
     <link rel="stylesheet" href="style.css">
 
-    <script src="./JS/basic.js"></script>
+
 </head>
 
 <body>
     <header>
-
+        <img class="head-img" src="./assets/icons/Capa_1.svg" alt="Fotogramm">
     </header>
     <main class="main-content">
-        <h1>Your personal photo album</h1>
+        <section class="description">
+            <h1>Your personal photo album</h1>
+
+
+
+            <div class="flex-container">
+
+                <div class="flex-row">
+                    <div class="flex-item"><img src="./assets/img/alaska-810433_1280.jpg" alt="Bild 1"></div>
+                    <div class="flex-item"><img src="./assets/img/anime-8788959_1280.jpg" alt="Bild 3"></div>
+                    <div class="flex-item"><img src="./assets/img/atmosphere-8752835_1280.png" alt="Bild 4"></div>
+                    <div class="flex-item"><img src="./assets/img/blue-tit-8521052_1280.jpg" alt="Bild 2"></div>
+                    <div class="flex-item"><img src="./assets/img/hurricane-92968_1280.jpg" alt="Bild 5"></div>
+                    <div class="flex-item"><img src="./assets/img/lake-2896379_1280.jpg" alt="Bild 6"></div>
+                    <div class="flex-item"><img src="./assets/img/moorente-8783210_1280.jpg" alt="Bild 7"></div>
+                </div>
+
+                <div class="flex-row">
+                    <div class="flex-item"><img src="./assets/img/sea-2563389_1280.jpg" alt="Bild 8"></div>
+                    <div class="flex-item"><img src="./assets/img/snow-bunting-6781122_1280.jpg" alt="Bild 9"></div>
+                    <div class="flex-item"><img src="./assets/img/snow-leopard-cubs-8039138_1280.jpg" alt="Bild 10">
+                    </div>
+                    <div class="flex-item"><img src="./assets/img/travel-8785493_1280.jpg" alt="Bild 11"></div>
+                    <div class="flex-item"><img src="./assets/img/winter-1675197_1280.jpg" alt="Bild 12"></div>
+                </div>
+            </div>
+
+        </section>
+        <dialog id="imgDi">
+            <header>
+                <h2>Mein Bild</h2>
+            </header>
+
+            <section>
+                <img src="./assets/img/alaska-810433_1280.jpg" alt="">
+                <p>Bild</p>
+            </section>
+
+            <footer>
+                <button onclick="closeDialog()">Schließen</button>
+            </footer>
+        </dialog>
+
     </main>
     <footer>
-
+        <img class="logo" src="./assets/icons/Logo.png" alt="Logo">
+        <img class="copy" src="./assets/icons/© 2023 Developer Akademie GmbH.png" alt="">
+        <!-- <img class="foot-img" src="./assets/icons/Footer.png" alt="Developer Akademie"> -->
     </footer>
+
+
 
 </body>
 
