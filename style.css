@@ -4,12 +4,15 @@
     width: 220px;
 }
 .main-content{
-    
+   
     background-color: var(--bg-color-dark);
     color: white;
-    height: calc(100vh - 96px);
+    
+    height: 90vh;
     
 }
+
+
 
 .foot-img{
     background-color: var(--bg-color-dark);
@@ -18,7 +21,7 @@
 .description{
 
     text-align: center;
-    padding: 160px 0;
+    padding: 60px 0;
     height: 80%;
 }
 
@@ -32,7 +35,7 @@
 
 
 @media screen and (min-width: 1440px){
-    .description {
-    padding: 160px max(3px, calc(50% - 720px));  
+    .main-content {
+    padding: 40px max(3px, calc(50% - 720px));  
   }
 }
