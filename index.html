@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fotogramm</title>
+    <title>Fotogramm original</title>
 
     <script src="./JS/script.js" defer></script>
 
@@ -20,61 +20,26 @@
     <header>
         <img class="head-img" src="./assets/icons/Capa_1.svg" alt="Fotogramm">
     </header>
-    <main class="main-content">
-        <section class="description">
-            <h1>Your personal photo album</h1>
-            <section>
-                <div class="galerie" id="galerie">
-                    <img src="./assets/img/alaska-810433_1280.jpg" alt="Bild 1" />
-                    <img src="./assets/img/anime-8788959_1280.jpg" alt="Bild 2" />
-                    <img src="./assets/img/atmosphere-8752835_1280.png" alt="Bild 3" />
-                    <img src="./assets/img/blue-tit-8521052_1280.jpg" alt="Bild 4">
-                    <img src="./assets/img/hurricane-92968_1280.jpg" alt="Bild 5">
-                    <img src="./assets/img/lake-2896379_1280.jpg" alt="">
-                    <img src="./assets/img/moorente-8783210_1280.jpg" alt="">
-                    <img src="./assets/img/sea-2563389_1280.jpg" alt="">
-                    <img src="./assets/img/snow-bunting-6781122_1280.jpg" alt="">
-                    <img src="./assets/img/snow-leopard-cubs-8039138_1280.jpg" alt="">
-                    <img src="./assets/img/travel-8785493_1280.jpg" alt="">
-                    <img src="./assets/img/winter-1675197_1280.jpg" alt="">
-                </div>
-            </section>
-        </section>
-        <!-- <section>
-            <div>
-                <img class="logo" src="./assets/icons/Logo.png" alt="Logo">
-                <img class="copy" src="./assets/icons/© 2023 Developer Akademie GmbH.png" alt="">
+
+    <section class="main">
+        <h1>Your personal photo album</h1>
+        <div id="galerie" class="galerie"></div>
+    </section>
+
+    <dialog id="lightbox">
+        <div class="dialog-inhalt">
+
+            <button class="schliessen" id="btn-close" aria-label="Schließen">✕</button>
+            <img id="dialog-img" src="" alt="">
+            <div class="steuerung">
+                <button id="btn-prev">◀ Zurück</button>
+                <span id="bild-zaehler">1 / 12</span>
+                <button id="btn-next">Weiter ▶</button>
             </div>
-            <img class="foot-img" src="./assets/icons/Footer.png" alt="Developer Akademie">
-        </section> -->
-
-
-        <dialog id="lightbox">
-            <div class="dialog-inhalt">
-                <header>
-
-                    <button onclick="closeDialog()">Schließen</button>
-                </header>
-                <button class="schliessen" id="btn-close" aria-label="Schließen">✕</button>
-                <img id="dialog-img" src="" alt="">
-                <div class="steuerung">
-                    <button id="btn-prev">◀ Zurück</button>
-                    <span id="bild-zaehler">1 / 12</span>
-                    <button id="btn-next">Weiter ▶</button>
-                </div>
-            </div>
-        </dialog>
-
-
-
-    </main>
-    <!-- <footer>
-        <div>
-            <img class="logo" src="./assets/icons/Logo.png" alt="Logo">
-            <img class="copy" src="./assets/icons/© 2023 Developer Akademie GmbH.png" alt="">
         </div>
-        <img class="foot-img" src="./assets/icons/Footer.png" alt="Developer Akademie">
-    </footer> -->
+    </dialog>
+
+
 
 </body>
 

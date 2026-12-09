@@ -1,15 +1,29 @@
-    
+        const ordner = "./assets/img/";
+        const dateien = [
+            "alaska-810433_1280.jpg",
+            "anime-8788959_1280.jpg",
+            "atmosphere-8752835_1280.png",
+            "blue-tit-8521052_1280.jpg",
+            "hurricane-92968_1280.jpg",
+            "lake-2896379_1280.jpg",
+            "moorente-8783210_1280.jpg",
+            "sea-2563389_1280.jpg",
+            "snow-bunting-6781122_1280.jpg",
+            "snow-leopard-cubs-8039138_1280.jpg",
+            "travel-8785493_1280.jpg",
+            "winter-1675197_1280.jpg"
+        ];
 
-        const dialogDef = document.getElementById("lightbox");
+        const galerie = document.getElementById("galerie");
 
-        function openDialog() {
-            dialogDef.showModal();
-        }
-        function closeDialog() {
-            dialogDef.close();
-        }
+        dateien.forEach((datei) => {
+            const img = document.createElement("img");
+            img.src = `${ordner}${datei}`;
+            img.alt = datei;
+            img.loading = "lazy";
+            galerie.appendChild(img);
+        });
 
-        // Alle Bilder der Galerie als Array einsammeln
         const bilder = Array.from(document.querySelectorAll('#galerie img'));
         const dialog = document.getElementById('lightbox');
         const dialogImg = document.getElementById('dialog-img');
@@ -17,9 +31,9 @@
 
         let aktuellerIndex = 0;
 
-        // Funktion zum Aktualisieren des Bildes im Dialog
+        
         function zeigeBild(index) {
-            // Endlos-Schleife: Nach Bild 12 kommt wieder Bild 1 (und umgekehrt)
+
             aktuellerIndex = (index + bilder.length) % bilder.length;
 
             const ausgewaehltesBild = bilder[aktuellerIndex];
@@ -28,29 +42,30 @@
             zaehler.textContent = `${aktuellerIndex + 1} / ${bilder.length}`;
         }
 
-        // Klick-Event auf jedes der 12 Galerie-Bilder legen
+        
         bilder.forEach((img, index) => {
             img.addEventListener('click', () => {
                 zeigeBild(index);
-                dialog.showModal(); // Öffnet den Dialog zentriert über allem
+                dialog.showModal(); 
             });
         });
 
-        // Buttons zum Durchschalten und Schließen
+        
         document.getElementById('btn-prev').addEventListener('click', () => zeigeBild(aktuellerIndex - 1));
         document.getElementById('btn-next').addEventListener('click', () => zeigeBild(aktuellerIndex + 1));
         document.getElementById('btn-close').addEventListener('click', () => dialog.close());
 
-        // Schließen beim Klick auf den dunklen Hintergrund (Backdrop)
+        
         dialog.addEventListener('click', (event) => {
             if (event.target === dialog) {
                 dialog.close();
             }
         });
 
-        // Tastatursteuerung (Pfeil links/rechts) bei geöffnetem Dialog
+        
         document.addEventListener('keydown', (event) => {
             if (!dialog.open) return;
             if (event.key === 'ArrowLeft') zeigeBild(aktuellerIndex - 1);
             if (event.key === 'ArrowRight') zeigeBild(aktuellerIndex + 1);
         });
+
