@@ -55,6 +55,7 @@
             flex-direction: column;
             align-items: center;
             gap: 1rem;
+            width: 560px;
         }
 
         .dialog-inhalt img {
@@ -142,7 +143,11 @@
         font-size: 48px;
     }
     .galerie{
+        
         padding: 0px 6px;
+    }
+    .dialog-inhalt{
+        width: 220px;
     }
 }
     
