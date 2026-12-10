@@ -17,7 +17,7 @@
 </head>
 
 <body>
-    <header>
+    <header class="header-main">
         <img class="head-img" src="./assets/icons/Capa_1.svg" alt="Fotogramm">
     </header>
 
@@ -26,15 +26,27 @@
         <div id="galerie" class="galerie"></div>
     </section>
 
-    <dialog id="lightbox">
-        <div class="dialog-inhalt">
-
+    <dialog id="dialogbox">
+        <header class="header-dialog">
+            <div class="descript">
+                <p id="descript"></p>
+            </div>
             <button class="schliessen" id="btn-close" aria-label="Schließen">✕</button>
+        </header>
+        <div class="dialog-inhalt">
+            <div class="descript">
+                <p id="descript"></p>
+
+            </div>
             <img id="dialog-img" src="" alt="">
             <div class="steuerung">
-                <button id="btn-prev">◀ Zurück</button>
+                <button id="btn-prev">
+                    <img src="./assets/icons/Arrow-Left.png" alt="Zurück">
+                </button>
                 <span id="bild-zaehler">1 / 12</span>
-                <button id="btn-next">Weiter ▶</button>
+                <button id="btn-next">
+                    <img src="./assets/icons/Arrow-Right.png" alt="Vorwärts">
+                </button>
             </div>
         </div>
     </dialog>

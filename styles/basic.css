@@ -7,9 +7,10 @@ body {
   font-family: "figtree";
   align-items: center;
   justify-content: center;
+  background-color: var(--bg-color-dark);
 }
-header{
-    background-color: rgba(9, 33, 42, 1);
+.header-main{
+    background-color: var(--bg_darkblue_light);
     height: 81px;
     padding: 40px 40px;
 }
