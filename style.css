@@ -101,6 +101,9 @@
         button:hover {
             background: var(--color-red-bg-hov);
         }
+        button:focus {
+            background: var(--color-red-bg-hov);
+        }
 
         .schliessen {
             height: 32px;
@@ -113,7 +116,7 @@
         .schliessen:hover{
             background-color: var(--color-sch-hov);
         }
-        .schliessen:active{
+        .schliessen:focus{
             background-color: var(--bg_blue_dark);
         }
 
