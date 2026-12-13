@@ -2,7 +2,8 @@
     --bg-color-dark: #06171e;
     --bg_darkblue_light: #09212a;
     --bg_blue_dark: #0d3240;
-    --color-blue85: #124658;
-    --color-red25: rgba(253, 91, 79, 0.25);
-    --color-red75: rgba(253, 91, 79, 0.75);
+    --color-bg-bt: #21272e;
+    --color-sch-hov: #124658;
+    --color-red-bg-hov: #382428;
+    --color-red-bg-btn: #1e1e23;
 }

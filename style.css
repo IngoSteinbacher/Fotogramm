@@ -23,7 +23,7 @@
 
         .main {
             background-color: var(--bg-color-dark);
-            
+           padding-bottom: 128px;
             text-align: center;
             margin-top: 80px;
         }
@@ -41,6 +41,7 @@
             padding: 56px 64px;
             background: var(--bg_darkblue_light);
             color: white;
+            
             max-width: 688px;
             max-height: 675px;
         }
@@ -55,36 +56,41 @@
             flex-direction: column;
             align-items: center;
             gap: 1rem;
-            width: 560px;
+            width: 100%;
+            max-width: 560px;
+            object-fit: contain;
         }
 
         .dialog-inhalt img {
-            width: 100%;
+            width: 560px;
             height: 375px;
             object-fit: cover;
             border-radius: 4px;
         }
 
         .steuerung {
+            width: 265px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 1.5rem;
             padding-top: 56px;
         }
 
         button {
-            padding: 0.5rem 1rem;
-            font-size: 1rem;
+            padding: 0;
+            font-size: 16px;
+            height: 60px;
+            width: 60px;
             cursor: pointer;
             border: none;
             border-radius: 50%;
-            background: var(--color-red25);
-            color: white;
+            background: var(--color-red-bg-btn);
             
         }
         .steuerung > button > img{
-            height: 60px;
-            width: 60px;
+            height: 24px;
+            width: 24px;
             
         }
         #bild-zaeler{
@@ -93,16 +99,22 @@
         }
 
         button:hover {
-            background: var(--color-red75);
+            background: var(--color-red-bg-hov);
         }
 
         .schliessen {
+            height: 32px;
+            width: 39px;
             align-self: flex-end;
             background: var(--bg_darkblue_light);
             border-radius: 50%;
+            color: white;
         }
         .schliessen:hover{
-            background-color: var(--color-blue85);
+            background-color: var(--color-sch-hov);
+        }
+        .schliessen:active{
+            background-color: var(--bg_blue_dark);
         }
 
         .descript{
@@ -129,6 +141,15 @@
             padding: 10px;
         }
 
+       
+        .img-foot{
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            
+        }
+       
+
 @media screen and (min-width: 1440px){
     .header-main {
     padding: 40px max(40px, calc(50% - 720px));  
@@ -136,6 +157,39 @@
     .main {
     padding: 0px max(20px, calc(50% - 720px));  
   }
+}
+
+@media screen and (min-width: 780px) and (max-width: 1440px){
+        
+}
+
+@media screen and (min-width: 560px) and (max-width: 779px){
+    .dialog-inhalt img{
+        width: 474px;
+    }
+        dialog{
+        margin: auto ;
+        padding: 32px 16px;
+    }
+}
+
+@media screen and (min-width: 481px) and (max-width: 559px){
+    .dialog-inhalt img{
+        width: 360px;
+    }
+        dialog{
+        margin: auto ;
+        padding: 32px 16px;
+    }
+}
+@media screen and (min-width: 381px) and (max-width: 480px){
+    .dialog-inhalt img{
+        width: 330px;
+    }
+        dialog{
+        margin: auto ;
+        padding: 32px 16px;
+    }
 }
 
 @media screen and (min-width: 0px) and (max-width: 380px) {
@@ -146,8 +200,16 @@
         
         padding: 0px 6px;
     }
-    .dialog-inhalt{
-        width: 220px;
+    dialog{
+        margin: auto 10px;
+        padding: 32px 16px;
+    }
+    .dialog-inhalt img{
+        width: 300px;
+    }
+    .header-dialog{
+        flex-direction: column-reverse;
+        gap: 0;
     }
 }
     
