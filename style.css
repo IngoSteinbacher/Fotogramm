@@ -1,218 +1,235 @@
-        .galerie {
-            display: block;
-            padding: 0 60px;
-            
-        }
+.galerie {
+  display: block;
+  padding: 0 60px;
+}
 
-        .galerie img {
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 16px;
-            border: 2px solid var(--color-blue85);
-            cursor: pointer;
-            transition: transform 0.2s ease;
-            margin-bottom: 16px;
-            margin-right: 8px;
-            margin-left: 8px;
-        }
+.galerie img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid var(--color-blue85);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  margin-bottom: 16px;
+  margin-right: 8px;
+  margin-left: 8px;
+}
 
-        .galerie img:hover {
-            transform: scale(1.03);
-        }
+.galerie img:hover {
+  transform: scale(1.03);
+}
 
-        .main {
-            background-color: var(--bg-color-dark);
-           padding-bottom: 128px;
-            text-align: center;
-            margin-top: 80px;
-        }
+.main {
+  background-color: var(--bg-color-dark);
+  padding-bottom: 128px;
+  text-align: center;
+  margin-top: 80px;
+}
 
-        .main > h1{
-            font-size: 56px;
-            font-weight: 800;
-            margin-top: 0;
-            margin-bottom: 41px;
-        }
+.main > h1 {
+  padding: 0 16px;
+  font-size: 56px;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 41px;
+}
 
-        dialog {
-            border: none;
-            border-radius: 40px;
-            padding: 56px 64px;
-            background: var(--bg_darkblue_light);
-            color: white;
-            
-            max-width: 688px;
-            max-height: 675px;
-        }
+dialog {
+  border: none;
+  border-radius: 40px;
+  padding: 56px 64px;
+  background: var(--bg_darkblue_light);
+  color: white;
 
-       
-        dialog::backdrop {
-            background: rgba(0, 0, 0, 0.8);
-        }
+  max-width: 688px;
+  max-height: 675px;
+}
 
-        .dialog-inhalt {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-            width: 100%;
-            max-width: 560px;
-            object-fit: contain;
-        }
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
 
-        .dialog-inhalt img {
-            width: 560px;
-            height: 375px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
+.dialog-inhalt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 560px;
+  object-fit: contain;
+}
 
-        .steuerung {
-            width: 265px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.5rem;
-            padding-top: 56px;
-        }
+.dialog-inhalt img {
+  width: 560px;
+  height: 375px;
+  object-fit: cover;
+  border-radius: 4px;
+}
 
-        button {
-            padding: 0;
-            font-size: 16px;
-            height: 60px;
-            width: 60px;
-            cursor: pointer;
-            border: none;
-            border-radius: 50%;
-            background: var(--color-red-bg-btn);
-            
-        }
-        .steuerung > button > img{
-            height: 24px;
-            width: 24px;
-            
-        }
-        #bild-zaeler{
-            font-size: 16px;
-            font-weight: 500;
-        }
+.steuerung {
+  width: 265px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 56px;
+}
 
-        button:hover {
-            background: var(--color-red-bg-hov);
-        }
-        button:focus {
-            background: var(--color-red-bg-hov);
-        }
+button {
+  padding: 0;
+  font-size: 16px;
+  height: 60px;
+  width: 60px;
+  cursor: pointer;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-red-bg-btn);
+}
+.steuerung > button > img {
+  height: 24px;
+  width: 24px;
+}
+#bild-zaeler {
+  font-size: 16px;
+  font-weight: 500;
+}
 
-        .schliessen {
-            height: 32px;
-            width: 39px;
-            align-self: flex-end;
-            background: var(--bg_darkblue_light);
-            border-radius: 50%;
-            color: white;
-        }
-        .schliessen:hover{
-            background-color: var(--color-sch-hov);
-        }
-        .schliessen:focus{
-            background-color: var(--bg_blue_dark);
-        }
+button:hover {
+  background: var(--color-red-bg-hov);
+}
+button:focus {
+  background: var(--color-red-bg-hov);
+}
 
-        .descript{
-            width: 100%;
-            height: 32px;
-            display: flex;
-            flex-direction: row;
-            gap: 60px;
-            font-family: "figtree";
-            font-size: 24px;
-            padding: 0;
-            
-            align-items: center;
-        }
+.schliessen {
+  height: 32px;
+  width: 39px;
+  align-self: flex-end;
+  background: var(--bg_darkblue_light);
+  border-radius: 50%;
+  color: white;
+}
+.schliessen:hover {
+  background-color: var(--color-sch-hov);
+}
+.schliessen:focus {
+  background-color: var(--bg_blue_dark);
+}
 
-        .header-dialog{
-            display: flex;
-            flex-direction: row;
-            gap: 60px;
-            font-family: "figtree";
-            font-size: 24px;
-            padding: 0;
-            justify-content: space-between;
-            padding: 10px;
-        }
+.descript {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  font-family: "figtree";
+  font-size: 24px;
+  padding: 0;
 
-       
-        .img-foot{
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            background-color: var(--bg_darkblue_light);
-        }
-       
+  align-items: center;
+}
 
-@media screen and (min-width: 1440px){
-    .header-main {
-    padding: 40px max(40px, calc(50% - 720px));  
+.header-dialog {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+  font-family: "figtree";
+  font-size: 24px;
+  padding: 0;
+  justify-content: space-between;
+  padding: 10px;
+  margin-bottom: 16px;
+}
+
+.img-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: var(--bg_darkblue_light);
+}
+
+@media screen and (min-width: 1440px) {
+  .header-main {
+    padding: 40px max(40px, calc(50% - 720px));
   }
-    .main {
-    padding: 0px max(20px, calc(50% - 720px));  
+  .main {
+    padding: 0px max(20px, calc(50% - 720px));
   }
 }
 
-@media screen and (min-width: 780px) and (max-width: 1440px){
-        
+@media screen and (min-width: 780px) and (max-width: 1440px) {
 }
 
-@media screen and (min-width: 560px) and (max-width: 779px){
-    .dialog-inhalt img{
-        width: 474px;
-    }
-        dialog{
-        margin: auto ;
-        padding: 32px 16px;
-    }
+@media screen and (min-width: 560px) and (max-width: 779px) {
+  .dialog-inhalt img {
+    width: 474px;
+  }
+  dialog {
+    margin: auto;
+    padding: 32px 16px;
+  }
 }
 
-@media screen and (min-width: 481px) and (max-width: 559px){
-    .dialog-inhalt img{
-        width: 360px;
-    }
-        dialog{
-        margin: auto ;
-        padding: 32px 16px;
-    }
+@media screen and (min-width: 481px) and (max-width: 559px) {
+  .dialog-inhalt img {
+    width: 360px;
+  }
+  dialog {
+    margin: auto;
+    padding: 32px 16px;
+  }
+  .galerie {
+    padding: 0px 36px;
+  }
 }
-@media screen and (min-width: 381px) and (max-width: 480px){
-    .dialog-inhalt img{
-        width: 330px;
-    }
-        dialog{
-        margin: auto ;
-        padding: 32px 16px;
-    }
+@media screen and (min-width: 381px) and (max-width: 480px) {
+  .dialog-inhalt img {
+    max-width: 330px;
+  }
+  dialog {
+    margin: auto;
+    padding: 32px 16px;
+  }
+  .galerie {
+    padding: 0px 16px;
+  }
 }
 
 @media screen and (min-width: 0px) and (max-width: 380px) {
-    .main > h1{
-        font-size: 48px;
-    }
-    .galerie{
-        
-        padding: 0px 6px;
-    }
-    dialog{
-        margin: auto 10px;
-        padding: 32px 16px;
-    }
-    .dialog-inhalt img{
-        width: 300px;
-    }
-    .header-dialog{
-        flex-direction: column-reverse;
-        gap: 0;
-    }
+  .main > h1 {
+    font-size: 48px;
+  }
+  .galerie {
+    padding: 0px 6px;
+  }
+  dialog {
+    margin: auto 10px;
+    padding: 32px 16px;
+  }
+  .dialog-inhalt{
+    max-width: 100%;
+  }
+  .dialog-inhalt img {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .header-dialog {
+    flex-direction: column-reverse;
+    gap: 0;
+    max-width: 80%;
+  }
+  .steuerung{
+    justify-content: center;
+    gap: 0;
+    max-width: 60%;
+    font-size: 16px;
+  }
+  .descript{
+    font-size: 16px;
+    width: 60%;
+  }
+  #dialogbox{
+    max-width: 80%;
+  }
 }
-    
