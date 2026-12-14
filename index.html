@@ -1,61 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fotogramm original</title>
 
     <script src="script.js" defer></script>
 
-    <link rel="stylesheet" href="./styles/varibles.css">
-    <link rel="stylesheet" href="./styles/basic.css">
-    <link rel="stylesheet" href="./styles/font.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./styles/varibles.css" />
+    <link rel="stylesheet" href="./styles/basic.css" />
+    <link rel="stylesheet" href="./styles/font.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-
-</head>
-
-<body>
+  <body>
     <header class="header-main">
-        <img class="head-img" src="./assets/icons/Capa_1.svg" alt="Fotogramm">
+      <img class="head-img" src="./assets/icons/Capa_1.svg" alt="Fotogramm" />
     </header>
 
     <section class="main">
-        <h1>Your personal photo album</h1>
-        <div id="galerie" class="galerie"></div>
+      <h1>Your personal photo album</h1>
+      <div id="galerie" class="galerie"></div>
     </section>
 
     <dialog id="dialogbox">
-        <header class="header-dialog">
-            <div class="descript">
-                <p id="descript"></p>
-            </div>
-            <button class="schliessen" id="btn-close" aria-label="Schließen">✕</button>
-        </header>
-        <div class="dialog-inhalt">
-            <img id="dialog-img" src="" alt="">
-            <div class="steuerung">
-                <button id="btn-prev">
-                    <img src="./assets/icons/Arrow-Left.png" alt="Zurück">
-                </button>
-                <span id="counter">1 / 12</span>
-                <button id="btn-next">
-                    <img src="./assets/icons/Arrow-Right.png" alt="Vorwärts">
-                </button>
-            </div>
+      <header class="header-dialog">
+        <div class="descript">
+          <p id="descript"></p>
         </div>
+        <button class="schliessen" id="btn-close" onclick="closeDialog()">
+          ✕
+        </button>
+      </header>
+      <div class="dialog-inhalt">
+        <img id="dialog-img" src="" alt="" />
+        <div class="steuerung">
+          <button id="btn-prev">
+            <img src="./assets/icons/Arrow-Left.png" alt="Zurück" />
+          </button>
+          <span id="counter">1 / 12</span>
+          <button id="btn-next">
+            <img src="./assets/icons/Arrow-Right.png" alt="Vorwärts" />
+          </button>
+        </div>
+      </div>
     </dialog>
 
     <footer>
-
-        <div class="img-foot">
-            <img src="./assets/icons/Logo.png" alt="DA Logo">
-            <img src="./assets/icons/© 2023 Developer Akademie GmbH.png" alt="Copyright">
-        </div>
-
+      <div class="img-foot">
+        <img src="./assets/icons/Logo.png" alt="DA Logo" />
+        <img
+          src="./assets/icons/© 2023 Developer Akademie GmbH.png"
+          alt="Copyright"
+        />
+      </div>
     </footer>
-
-</body>
-
+  </body>
 </html>
