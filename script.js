@@ -7,7 +7,7 @@ function closeDialog() {
   dialogDef.close();
 }
 
-const ordner = "./assets/img/";
+const files = "./assets/img/";
 
 const images = [
   "alaska-810433_1280",
@@ -28,7 +28,7 @@ const galerie = document.getElementById("galerie");
 
 images.forEach((datei) => {
   const img = document.createElement("img");
-  img.src = `${ordner}${datei}.jpg`;
+  img.src = `${files}${datei}.jpg`;
   img.alt = datei;
   img.loading = "lazy";
   galerie.appendChild(img);
@@ -41,20 +41,20 @@ const dialogImg = document.getElementById("dialog-img");
 const counter = document.getElementById("counter");
 const dialogCaption = document.getElementById("descript");
 
-let aktuellerIndex = 0;
+let currentIndex = 0;
 
-function zeigeBild(index) {
-  aktuellerIndex = (index + image.length) % image.length;
+function showImg(index) {
+  currentIndex = (index + image.length) % image.length;
 
-  const ausgewaehltesBild = image[aktuellerIndex];
-  dialogImg.src = ausgewaehltesBild.src;
-  dialogImg.alt = ausgewaehltesBild.alt;
-  dialogCaption.textContent = ausgewaehltesBild.alt;
-  counter.textContent = `${aktuellerIndex + 1} / ${image.length}`;
+  const addImg = image[currentIndex];
+  dialogImg.src = addImg.src;
+  dialogImg.alt = addImg.alt;
+  dialogCaption.textContent = addImg.alt;
+  counter.textContent = `${currentIndex + 1} / ${image.length}`;
 }
 image.forEach((img, index) => {
   img.onclick = () => {
-    zeigeBild(index);
+    showImg(index);
     dialog.showModal(); 
   };
 });
@@ -65,18 +65,18 @@ dialog.onclick = (event) => {
 };
 document.getElementById("btn-prev").onclick = () => {
   if (!dialog.open) return;
-  zeigeBild(aktuellerIndex - 1);
+  showImg(currentIndex - 1);
 };
 
 document.getElementById("btn-next").onclick = () => {
   if (!dialog.open) return;
-  zeigeBild(aktuellerIndex + 1);
+  showImg(currentIndex + 1);
 };
 
 document.onkeydown = function (event) {
   if (!dialog.open) return;
-  if (event.key === "ArrowLeft") zeigeBild(aktuellerIndex - 1);
-  if (event.key === "ArrowRight") zeigeBild(aktuellerIndex + 1);
+  if (event.key === "ArrowLeft") showImg(currentIndex - 1);
+  if (event.key === "ArrowRight") showImg(currentIndex + 1);
 };
 
 
