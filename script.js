@@ -1,12 +1,3 @@
-const dialogDef = document.getElementById("dialogbox");
-
-function openDialog() {
-  dialogDef.showModal();
-}
-function closeDialog() {
-  dialogDef.close();
-}
-
 const files = "./assets/img/";
 
 const images = [
@@ -24,59 +15,92 @@ const images = [
   "winter-1675197_1280",
 ];
 
+const imgDescript = [
+  "See in Alaska",
+  "Stadt im Animestyle",
+  "Wolkenatmosphere",
+  "Blaumeise",
+  "Auge eines Hurrican",
+  "Seelandschaft",
+  "Moorente",
+  "Person auf einem See",
+  "Schneeammer",
+  "Schneeleopard",
+  "Reiselandschaft",
+  "Winterlandschaft",
+];
+ 
 const galerie = document.getElementById("galerie");
-
-images.forEach((datei) => {
-  const img = document.createElement("img");
-  img.src = `${files}${datei}.jpg`;
-  img.alt = datei;
-  img.loading = "lazy";
-  galerie.appendChild(img);
-  img.tabIndex = 0;
-});
-
-const image = Array.from(document.querySelectorAll("#galerie img"));
 const dialog = document.getElementById("dialogbox");
 const dialogImg = document.getElementById("dialog-img");
-const counter = document.getElementById("counter");
+const prevBtn = document.getElementById("btn-prev");
+const nextBtn = document.getElementById("btn-next");
+const schliessenBtn = document.getElementById("btn-close");
+const count = document.getElementById("counter");
 const dialogCaption = document.getElementById("descript");
 
-let currentIndex = 0;
 
-function showImg(index) {
-  currentIndex = (index + image.length) % image.length;
+function erstelleGalerie(images, imgFiles, description, ending = ".jpg") {
 
-  const addImg = image[currentIndex];
-  dialogImg.src = addImg.src;
-  dialogImg.alt = addImg.alt;
-  dialogCaption.textContent = addImg.alt;
-  counter.textContent = `${currentIndex + 1} / ${image.length}`;
-}
-image.forEach((img, index) => {
-  img.onclick = () => {
-    showImg(index);
-    dialog.showModal(); 
-  };
-});
-dialog.onclick = (event) => {
-    if (event.target === dialog) {
-        dialog.close();
+    let aktuellerIndex = 0;
+
+    function zeigeBild(index) {
+      aktuellerIndex = (index + imgFiles.length) % imgFiles.length;
+      const name = imgFiles[aktuellerIndex];
+      const beschreibung = description[aktuellerIndex] ?? "";
+
+      dialogImg.src = `${images}${name}${ending}`;
+      dialogImg.alt = beschreibung;
+      dialogCaption.textContent = beschreibung;
+      count.textContent = `${aktuellerIndex + 1}/${imgFiles.length}`;
     }
-};
-document.getElementById("btn-prev").onclick = () => {
-  if (!dialog.open) return;
-  showImg(currentIndex - 1);
-};
 
-document.getElementById("btn-next").onclick = () => {
-  if (!dialog.open) return;
-  showImg(currentIndex + 1);
-};
+    function oeffneDialog(index) {
+      zeigeBild(index);
+      dialog.showModal();
+    }
 
-document.onkeydown = function (event) {
-  if (!dialog.open) return;
-  if (event.key === "ArrowLeft") showImg(currentIndex - 1);
-  if (event.key === "ArrowRight") showImg(currentIndex + 1);
-};
+    for (let i = 0; i < imgFiles.length; i++) {
+      const name = imgFiles[i];
+      const beschreibung = description[i] ?? "";
+      const kompletterPfad = `${images}${name}${ending}`;
+        // const html = `<img src="${kompletterPfad}" alt="${beschreibung}" data-index="${i}" >`;
+      const html = `<img src="${kompletterPfad}" alt="${beschreibung}" data-index="${i}" tabindex="0" role="button" style=" cursor: pointer">`;
 
+      galerie.insertAdjacentHTML("beforeend", html);
+    }
+   
+    galerie.onclick = function (event) {
+      const bild = event.target;
+        if (bild.tagName === "IMG") {
+        bild.focus();
+        oeffneDialog(Number(bild.dataset.index));
+      }
+    };
+
+    galerie.onkeydown = function (event) {
+      const bild = event.target;
+      if (bild.tagName === "IMG" && event.key === "Enter") {
+        event.preventDefault();
+        oeffneDialog(Number(bild.dataset.index));
+      }
+    };
+
+
+    prevBtn.onclick = function () {
+      zeigeBild(aktuellerIndex - 1);
+    };
+
+    nextBtn.onclick = function () {
+        zeigeBild(aktuellerIndex + 1);
+    };
+
+    schliessenBtn.onclick = function () {
+        dialog.close();
+    };
+
+    
+}
+
+erstelleGalerie(files, images, imgDescript, ".jpg");
 
