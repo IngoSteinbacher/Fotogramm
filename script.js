@@ -16,11 +16,11 @@ function erstelleGalerie(images, imgFiles, description, ending = ".jpg") {
     function zeigeBild(index) {
       aktuellerIndex = (index + imgFiles.length) % imgFiles.length;
       const name = imgFiles[aktuellerIndex];
-      const beschreibung = description[aktuellerIndex] ?? "";
+      const descript = description[aktuellerIndex] ?? "";
 
       dialogImg.src = `${images}${name}${ending}`;
-      dialogImg.alt = beschreibung;
-      dialogCaption.textContent = beschreibung;
+      dialogImg.alt = descript;
+      dialogCaption.textContent = descript;
       count.textContent = `${aktuellerIndex + 1}/${imgFiles.length}`;
     }
 
@@ -31,9 +31,9 @@ function erstelleGalerie(images, imgFiles, description, ending = ".jpg") {
 
     for (let i = 0; i < imgFiles.length; i++) {
       const name = imgFiles[i];
-      const beschreibung = description[i] ?? "";
+      const descript = description[i] ?? "";
       const kompletterPfad = `${images}${name}${ending}`;
-      const html = `<img src="${kompletterPfad}" alt="${beschreibung}" data-index="${i}" tabindex="0" role="button" style=" cursor: pointer">`;
+      const html = `<img src="${kompletterPfad}" alt="${descript}" data-index="${i}" tabindex="0" role="button" style=" cursor: pointer">`;
 
       galerie.insertAdjacentHTML("beforeend", html);
     }

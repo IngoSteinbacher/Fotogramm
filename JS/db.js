@@ -26,6 +26,6 @@ const imgDescript = [
   "Person auf einem See",
   "Schneeammer",
   "Schneeleopard",
-  "Reiselandschaft",
+  "Berglandschaft",
   "Winterlandschaft",
 ];
