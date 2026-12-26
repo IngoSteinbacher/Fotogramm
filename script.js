@@ -11,29 +11,29 @@ const dialogCaption = document.getElementById("descript");
 
 function erstelleGalerie(images, imgFiles, description, ending = ".jpg") {
 
-    let aktuellerIndex = 0;
+    let currentIndex = 0;
 
-    function zeigeBild(index) {
-      aktuellerIndex = (index + imgFiles.length) % imgFiles.length;
-      const name = imgFiles[aktuellerIndex];
-      const descript = description[aktuellerIndex] ?? "";
+    function openImg(index) {
+      currentIndex = (index + imgFiles.length) % imgFiles.length;
+      const name = imgFiles[currentIndex];
+      const descript = description[currentIndex] ?? "";
 
       dialogImg.src = `${images}${name}${ending}`;
       dialogImg.alt = descript;
       dialogCaption.textContent = descript;
-      count.textContent = `${aktuellerIndex + 1}/${imgFiles.length}`;
+      count.textContent = `${currentIndex + 1}/${imgFiles.length}`;
     }
 
-    function oeffneDialog(index) {
-      zeigeBild(index);
+    function openDialog(index) {
+      openImg(index);
       dialog.showModal();
     }
 
     for (let i = 0; i < imgFiles.length; i++) {
       const name = imgFiles[i];
       const descript = description[i] ?? "";
-      const kompletterPfad = `${images}${name}${ending}`;
-      const html = `<img src="${kompletterPfad}" alt="${descript}" data-index="${i}" tabindex="0" role="button" style=" cursor: pointer">`;
+      const fullPath = `${images}${name}${ending}`;
+      const html = `<img src="${fullPath}" alt="${descript}" data-index="${i}" tabindex="0" role="button" style=" cursor: pointer">`;
 
       galerie.insertAdjacentHTML("beforeend", html);
     }
@@ -42,7 +42,7 @@ function erstelleGalerie(images, imgFiles, description, ending = ".jpg") {
       const bild = event.target;
         if (bild.tagName === "IMG") {
         bild.focus();
-        oeffneDialog(Number(bild.dataset.index));
+        openDialog(Number(bild.dataset.index));
       }
     };
 
@@ -50,17 +50,17 @@ function erstelleGalerie(images, imgFiles, description, ending = ".jpg") {
       const bild = event.target;
       if (bild.tagName === "IMG" && event.key === "Enter") {
         event.preventDefault();
-        oeffneDialog(Number(bild.dataset.index));
+        openDialog(Number(bild.dataset.index));
       }
     };
 
 
     prevBtn.onclick = function () {
-      zeigeBild(aktuellerIndex - 1);
+      openImg(currentIndex - 1);
     };
 
     nextBtn.onclick = function () {
-        zeigeBild(aktuellerIndex + 1);
+        openImg(currentIndex + 1);
     };
 
     schliessenBtn.onclick = function () {
