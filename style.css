@@ -91,11 +91,6 @@ button {
   width: 24px;
 }
 
-#bild-zaeler {
-  font-size: 16px;
-  font-weight: 500;
-}
-
 button:hover {
   background: var(--color-red-bg-hov);
 }
@@ -172,7 +167,6 @@ button:focus {
 }
 
 @media screen and (min-width: 481px) and (max-width: 559px) {
-
   .dialog-inhalt img {
     width: 360px;
   }
@@ -188,7 +182,6 @@ button:focus {
 }
 
 @media screen and (min-width: 381px) and (max-width: 480px) {
-
   .dialog-inhalt img {
     max-width: 330px;
   }
@@ -204,7 +197,6 @@ button:focus {
 }
 
 @media screen and (min-width: 0px) and (max-width: 380px) {
-
   .main > h1 {
     font-size: 48px;
   }
@@ -218,7 +210,7 @@ button:focus {
     padding: 32px 16px;
   }
 
-  .dialog-inhalt{
+  .dialog-inhalt {
     max-width: 100%;
   }
 
@@ -233,19 +225,19 @@ button:focus {
     max-width: 80%;
   }
 
-  .steuerung{
+  .steuerung {
     justify-content: center;
     gap: 0;
     max-width: 60%;
     font-size: 16px;
   }
 
-  .descript{
+  .descript {
     font-size: 16px;
     width: 60%;
   }
 
-  #dialogbox{
+  #dialogbox {
     max-width: 80%;
   }
 }

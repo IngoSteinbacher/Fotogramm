@@ -1,78 +1,86 @@
-
 const galerie = document.getElementById("galerie");
 const dialog = document.getElementById("dialogbox");
 const dialogImg = document.getElementById("dialog-img");
 const prevBtn = document.getElementById("btn-prev");
 const nextBtn = document.getElementById("btn-next");
-const schliessenBtn = document.getElementById("btn-close");
+const closeBtn = document.getElementById("btn-close");
 const count = document.getElementById("counter");
 const dialogCaption = document.getElementById("descript");
 
+let currentIndex = 0;
+let htmlOutput = "";
 
-function erstelleGalerie(images, imgFiles, description, ending = ".jpg") {
-
-    let currentIndex = 0;
-
-    function openImg(index) {
-      currentIndex = (index + imgFiles.length) % imgFiles.length;
-      const name = imgFiles[currentIndex];
-      const descript = description[currentIndex] ?? "";
-
-      dialogImg.src = `${images}${name}${ending}`;
-      dialogImg.alt = descript;
-      dialogCaption.textContent = descript;
-      count.textContent = `${currentIndex + 1}/${imgFiles.length}`;
-    }
-
-    function openDialog(index) {
-      openImg(index);
-      dialog.showModal();
-    }
-
-    for (let i = 0; i < imgFiles.length; i++) {
-      const name = imgFiles[i];
-      const descript = description[i] ?? "";
-      const fullPath = `${images}${name}${ending}`;
-      const html = `<img src="${fullPath}" alt="${descript}" data-index="${i}" tabindex="0" role="button" style=" cursor: pointer">`;
-
-      galerie.insertAdjacentHTML("beforeend", html);
-    }
-   
-    galerie.onclick = function (event) {
-      const bild = event.target;
-        if (bild.tagName === "IMG") {
-        bild.focus();
-        openDialog(Number(bild.dataset.index));
-      }
-    };
-
-    galerie.onkeydown = function (event) {
-      const bild = event.target;
-      if (bild.tagName === "IMG" && event.key === "Enter") {
-        event.preventDefault();
-        openDialog(Number(bild.dataset.index));
-      }
-    };
-
-
-    prevBtn.onclick = function () {
-      openImg(currentIndex - 1);
-    };
-
-    nextBtn.onclick = function () {
-        openImg(currentIndex + 1);
-    };
-
-    schliessenBtn.onclick = function () {
-        dialog.close();
-    };
-
-    dialog.onclick = (event) => {
-      if (event.target === dialog) {
-          dialog.close();
-      }
-    };
+for (let i = 0; i < images.length; i++) {
+  const imgDes = imgDescript[i] || "";
+  htmlOutput += `<img src="${files}${images[i]}.jpg" data-index="${i}" alt="${imgDes}" tabindex="0" role="button">`;
 }
 
-erstelleGalerie(files, images, imgDescript, ".jpg");
+galerie.innerHTML = htmlOutput;
+
+const galerieImg = galerie.getElementsByTagName("img");
+
+function showImg(index) {
+  currentIndex = (index + galerieImg.length) % galerieImg.length;
+  const currentImg = galerieImg[currentIndex];
+  const imgText = currentImg.getAttribute("alt") || "";
+
+  dialogImg.src = currentImg.src;
+  dialogImg.alt = imgText;
+  dialogCaption.textContent = imgText;
+  count.textContent = `${currentIndex + 1} / ${galerieImg.length}`;
+}
+
+function openDialog(imgElement) {
+  showImg(Number(imgElement.dataset.index));
+  dialog.showModal();
+}
+
+galerie.addEventListener("click", function (event) {
+  if (event.target.tagName === "IMG") {
+    openDialog(event.target);
+  }
+});
+
+galerie.addEventListener("keydown", function (event) {
+  if (
+    event.target.tagName === "IMG" &&
+    (event.key === "Enter" || event.key === " ")
+  ) {
+    event.preventDefault();
+    openDialog(event.target);
+  }
+});
+
+prevBtn.addEventListener("click", function () {
+  showImg(currentIndex - 1);
+});
+
+nextBtn.addEventListener("click", function () {
+  showImg(currentIndex + 1);
+});
+
+dialog.addEventListener("keydown", function (event) {
+  if (event.key === "ArrowLeft") {
+    showImg(currentIndex - 1);
+  } else if (event.key === "ArrowRight") {
+    showImg(currentIndex + 1);
+  }
+});
+
+closeBtn.addEventListener("click", function () {
+  dialog.close();
+});
+
+dialog.addEventListener("click", function (event) {
+  if (event.target === dialog) {
+    dialog.close();
+  }
+});
+
+dialog.addEventListener("close", function () {
+    dialogImg.src = "";
+    dialogImg.alt = "";
+    dialogCaption.textContent = "";
+    count.textContent = "";
+});
 
