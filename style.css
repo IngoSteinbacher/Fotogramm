@@ -4,8 +4,8 @@
 }
 
 .galerie img {
-  width: 150px;
-  height: 150px;
+  width: var(--galerie-img);
+  height: var(--galerie-img);
   object-fit: cover;
   border-radius: 16px;
   border: 2px solid var(--color-blue85);
@@ -41,7 +41,6 @@ dialog {
   padding: 56px 64px;
   background: var(--bg_darkblue_light);
   color: white;
-
   max-width: 688px;
   max-height: 675px;
 }
@@ -86,10 +85,12 @@ button {
   border-radius: 50%;
   background: var(--color-red-bg-btn);
 }
+
 .steuerung > button > img {
   height: 24px;
   width: 24px;
 }
+
 #bild-zaeler {
   font-size: 16px;
   font-weight: 500;
@@ -98,6 +99,7 @@ button {
 button:hover {
   background: var(--color-red-bg-hov);
 }
+
 button:focus {
   background: var(--color-red-bg-hov);
 }
@@ -110,9 +112,11 @@ button:focus {
   border-radius: 50%;
   color: white;
 }
+
 .schliessen:hover {
   background-color: var(--color-sch-hov);
 }
+
 .schliessen:focus {
   background-color: var(--bg_blue_dark);
 }
@@ -126,7 +130,6 @@ button:focus {
   font-family: "figtree";
   font-size: 24px;
   padding: 0;
-
   align-items: center;
 }
 
@@ -158,9 +161,6 @@ button:focus {
   }
 }
 
-@media screen and (min-width: 780px) and (max-width: 1440px) {
-}
-
 @media screen and (min-width: 560px) and (max-width: 779px) {
   .dialog-inhalt img {
     width: 474px;
@@ -172,63 +172,79 @@ button:focus {
 }
 
 @media screen and (min-width: 481px) and (max-width: 559px) {
+
   .dialog-inhalt img {
     width: 360px;
   }
+
   dialog {
     margin: auto;
     padding: 32px 16px;
   }
+
   .galerie {
     padding: 0px 36px;
   }
 }
+
 @media screen and (min-width: 381px) and (max-width: 480px) {
+
   .dialog-inhalt img {
     max-width: 330px;
   }
+
   dialog {
     margin: auto;
     padding: 32px 16px;
   }
+
   .galerie {
     padding: 0px 16px;
   }
 }
 
 @media screen and (min-width: 0px) and (max-width: 380px) {
+
   .main > h1 {
     font-size: 48px;
   }
+
   .galerie {
     padding: 0px 6px;
   }
+
   dialog {
     margin: auto 10px;
     padding: 32px 16px;
   }
+
   .dialog-inhalt{
     max-width: 100%;
   }
+
   .dialog-inhalt img {
     max-width: 100%;
     min-width: 0;
   }
+
   .header-dialog {
     flex-direction: column-reverse;
     gap: 0;
     max-width: 80%;
   }
+
   .steuerung{
     justify-content: center;
     gap: 0;
     max-width: 60%;
     font-size: 16px;
   }
+
   .descript{
     font-size: 16px;
     width: 60%;
   }
+
   #dialogbox{
     max-width: 80%;
   }

@@ -6,4 +6,9 @@
     --color-sch-hov: #124658;
     --color-red-bg-hov: #382428;
     --color-red-bg-btn: #1e1e23;
+    --body-h: 100dvh;
+    --header-h:81px;
+    --footer-h: 128px;
+    --galerie-img: 150px;
+    --font-family-body: "figtree";
 }

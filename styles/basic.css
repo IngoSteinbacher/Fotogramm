@@ -5,15 +5,16 @@ body {
   padding: 0;
   scroll-behavior: smooth;
   color: whitesmoke;
-  font-family: "figtree";
+  font-family: var(--font-family-body);
   align-items: center;
   justify-content: center;
   background-color: var(--bg-color-dark);
-  height: 100dvh;
+  height: var(--body-h);
 }
+
 .header-main{
     background-color: var(--bg_darkblue_light);
-    height: 81px;
+    height: var(--header-h);
     padding: 40px 40px;
 }
 
@@ -23,7 +24,7 @@ footer{
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 128px;
+  height: var(--footer-h);
   justify-content: center;
   align-items: center;
   background-image: url(../assets/icons/Footer.png);
