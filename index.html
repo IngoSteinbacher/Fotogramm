@@ -22,7 +22,7 @@
 
     <section class="main">
       <h1>Your personal photo album</h1>
-      <div id="galerie" class="galerie"></div>
+      <div id="galery" class="galery"></div>
     </section>
 
     <dialog id="dialogbox" class="dialogbox">
@@ -30,16 +30,16 @@
         <div class="descript">
           <p id="descript"></p>
         </div>
-        <button class="close" id="btn-close" onchange="closeDialog()">✕</button>
+        <button class="close" id="btn-close" onclick="closeDialog()">✕</button>
       </header>
-      <div class="dialog-inhalt">
+      <div class="dialog-index">
         <img id="dialog-img" src="" alt="" />
         <div class="prev-next">
-          <button id="btn-prev">
+          <button id="btn-prev" onclick="previous()">
             <img src="./assets/icons/Arrow-Left.png" alt="Zurück" />
           </button>
           <span id="counter">1 / 12</span>
-          <button id="btn-next">
+          <button id="btn-next" onclick="next()">
             <img src="./assets/icons/Arrow-Right.png" alt="Vorwärts" />
           </button>
         </div>
@@ -50,7 +50,13 @@
 
     <dialog id="dialog-smal" class="dialog-smal">
       <h2>Bildschirm zu schmal</h2>
-      <p>Ihre Auflösung entspricht nicht den Anforderungen</p>
+      <img
+        src="./assets/icons/allert.png"
+        alt=""
+        height="120px"
+        width="100px"
+      />
+      <p>Ihre Auflösung liegt umter einer Breite von 330px .</p>
     </dialog>
 
     <footer>

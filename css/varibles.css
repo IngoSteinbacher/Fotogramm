@@ -1,14 +1,14 @@
-:root{
-    --bg-color-dark: #06171e;
-    --bg_darkblue_light: #09212a;
-    --bg_blue_dark: #0d3240;
-    --color-bg-bt: #21272e;
-    --color-sch-hov: #124658;
-    --color-red-bg-hov: #382428;
-    --color-red-bg-btn: #1e1e23;
-    --body-h: 100dvh;
-    --header-h:81px;
-    --footer-h: 128px;
-    --galerie-img: 150px;
-    --font-family-body: "figtree";
+:root {
+  --bg-color-dark: #06171e;
+  --bg_darkblue_light: #09212a;
+  --bg_blue_dark: #0d3240;
+  --color-bg-bt: #21272e;
+  --color-sch-hov: #124658;
+  --color-red-bg-hov: #382428;
+  --color-red-bg-btn: #1e1e23;
+  --body-h: 100dvh;
+  --header-h: 81px;
+  --footer-h: 128px;
+  --galery-img: 150px;
+  --font-family-body: "figtree";
 }

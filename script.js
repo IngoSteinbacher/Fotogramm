@@ -1,4 +1,4 @@
-const galerie = document.getElementById("galerie");
+const galery = document.getElementById("galery");
 const dialog = document.getElementById("dialogbox");
 const dialogImg = document.getElementById("dialog-img");
 const prevBtn = document.getElementById("btn-prev");
@@ -6,7 +6,7 @@ const nextBtn = document.getElementById("btn-next");
 const closeBtn = document.getElementById("btn-close");
 const count = document.getElementById("counter");
 const dialogCaption = document.getElementById("descript");
-const galerieImg = galerie.getElementsByTagName("img");
+const galeryImg = galery.getElementsByTagName("img");
 const narrowDialog = document.getElementById('dialog-smal');
 const mediaQuery = window.matchMedia('(max-width: 330px)');
 
@@ -17,9 +17,22 @@ function closeDialog() {
   dialog.close();
 }
 
-function erstelleGalerie() {
+function dialogShow(index) {
+  showImg(index);
+  document.getElementById("dialogbox").showModal();
+}
+
+function showDialog(event, keylog) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    showImg(keylog);
+    document.getElementById("dialogbox").showModal();
+  }
+ };
+
+function erstelleGalery() {
     for (let i = 0; i < images.length; i++) {
-    document.getElementById("galerie").innerHTML += `
+    document.getElementById("galery").innerHTML += `
         <img src="${files}${images[i]}" alt="${imgDescript[i]}" class="galery-item" tabindex="0">`;
   }
 }
@@ -29,7 +42,7 @@ function showImg(index) {
     document.getElementById("dialog-img").src = files + images[currentIndex];
     document.getElementById("dialog-img").alt = imgDescript[currentIndex];
     document.getElementById("descript").textContent = imgDescript[currentIndex];
-    count.textContent = `${currentIndex + 1} / ${galerieImg.length}`;
+    count.textContent = `${currentIndex + 1} / ${galeryImg.length}`;
 }
 
 function aktivDialog() {
@@ -37,59 +50,44 @@ function aktivDialog() {
 
     for (let i = 0; i < list.length; i++) {
         list[i].onclick = function () {
-            showImg(i);
-            document.getElementById("dialogbox").showModal();
+          dialogShow(i);
         };
     
 
-        list[i].onkeydown = function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                showImg(i);
-                document.getElementById("dialogbox").showModal();
-            }
-        };
-
+      list[i].onkeydown = function (event) {
+        showDialog(event, i);
+      };
     }
 }  
-  
 
-erstelleGalerie();
-
-aktivDialog()
-
-prevBtn.addEventListener("click", function () {
+function previous() {
   showImg(currentIndex - 1);
-});
+};
 
-nextBtn.addEventListener("click", function () {
+function next() {
   showImg(currentIndex + 1);
-});
+};
 
-dialog.addEventListener("keydown", function (event) {
+function arrowDown(event) {
   if (event.key === "ArrowLeft") {
     showImg(currentIndex - 1);
   } else if (event.key === "ArrowRight") {
     showImg(currentIndex + 1);
   }
-});
+};
 
-closeBtn.addEventListener("click", function () {
-  dialog.close();
-});
-
-dialog.addEventListener("click", function (event) {
+function closeBackdr(event) {
   if (event.target === dialog) {
     dialog.close();
   }
-});
+};
 
-dialog.addEventListener("close", function () {
+ function closeandclean() {
     dialogImg.src = "";
     dialogImg.alt = "";
     dialogCaption.textContent = "";
     count.textContent = "";
-});
+};
 
 function syncNarrowDialog(e) {
   if (e.matches) {
@@ -100,5 +98,16 @@ function syncNarrowDialog(e) {
   }
 }
 
+erstelleGalery();
+
+aktivDialog()
+
 syncNarrowDialog(mediaQuery);
+
 mediaQuery.addEventListener('change', syncNarrowDialog);
+
+dialog.addEventListener("keydown", arrowDown);
+
+dialog.addEventListener("click", closeBackdr);
+
+dialog.addEventListener("close", closeandclean);
