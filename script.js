@@ -30,7 +30,7 @@ function showDialog(event, keylog) {
   }
  };
 
-function erstelleGalery() {
+function createGalery() {
     for (let i = 0; i < images.length; i++) {
     document.getElementById("galery").innerHTML += `
         <img src="${files}${images[i]}" alt="${imgDescript[i]}" class="galery-item" tabindex="0">`;
@@ -47,17 +47,14 @@ function showImg(index) {
 
 function activDialog() {
     let list = document.getElementsByClassName("galery-item");
-
-    for (let i = 0; i < list.length; i++) {
+      for (let i = 0; i < list.length; i++) {
         list[i].onclick = function () {
           dialogShow(i);
         };
-    
-
-      list[i].onkeydown = function (event) {
-        showDialog(event, i);
-      };
-    }
+        list[i].onkeydown = function (event) {
+          showDialog(event, i);
+        };
+      }
 }  
 
 function previous() {
@@ -98,7 +95,7 @@ function syncNarrowDialog(e) {
   }
 }
 function init() {
-  erstelleGalery();
+  createGalery();
   activDialog();
   syncNarrowDialog(mediaQuery);
   mediaQuery.addEventListener('change', syncNarrowDialog);

@@ -176,8 +176,13 @@ button:focus {
 .img-foot {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 16px;
   background-color: var(--bg_darkblue_light);
+}
+.foot-da {
+  width: 220px;
+  height: 54px;
 }
 
 .dialog-smal {
@@ -244,6 +249,11 @@ button:focus {
   .galery {
     padding: 0px 16px;
   }
+
+  .foot-da {
+    width: 120px;
+    height: 27px;
+  }
 }
 
 @media screen and (min-width: 0px) and (max-width: 380px) {
@@ -270,15 +280,15 @@ button:focus {
   }
 
   .header-dialog {
-    flex-direction: column-reverse;
+    flex-direction: row;
     gap: 0;
-    max-width: 80%;
+    max-width: 85%;
   }
 
   .prev-next {
     justify-content: center;
-    gap: 0;
-    max-width: 60%;
+    gap: 5;
+    max-width: 80%;
     font-size: 16px;
   }
 
@@ -289,6 +299,11 @@ button:focus {
 
   .dialogbox {
     max-width: 80%;
+  }
+
+  .foot-da {
+    width: 120px;
+    height: 27px;
   }
 }
 
