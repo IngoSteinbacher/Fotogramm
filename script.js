@@ -1,4 +1,3 @@
-// const dialogInit = document.querySelector('dialog');
 const galery = document.getElementById("galery");
 const dialog = document.getElementById("dialogbox");
 const dialogImg = document.getElementById("dialog-img");
@@ -10,8 +9,6 @@ const dialogCaption = document.getElementById("descript");
 const galeryImg = galery.getElementsByTagName("img");
 const narrowDialog = document.getElementById('dialog-smal');
 const mediaQuery = window.matchMedia('(max-width: 330px)');
-
-document.addEventListener("DOMContentLoaded", init);
 
 let currentIndex = 0;
 let htmlOutput = "";
