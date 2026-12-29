@@ -180,12 +180,8 @@ button:focus {
   background-color: var(--bg_darkblue_light);
 }
 
-.narrow-trigger {
-  display: none;
-}
-
 .dialog-smal {
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
   flex-direction: column;
@@ -297,7 +293,7 @@ button:focus {
 }
 
 @media screen and (max-width: 330px) {
-  .narrow-trigger {
-    display: block;
+  .dialog-smal {
+    display: flex;
   }
 }
