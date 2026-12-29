@@ -1,3 +1,36 @@
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  color: whitesmoke;
+  font-family: var(--font-family-body);
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color-dark);
+  height: var(--body-h);
+}
+
+.header-main {
+  background-color: var(--bg_darkblue_light);
+  height: var(--header-h);
+  padding: 40px 40px;
+}
+
+footer {
+  display: flex;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--footer-h);
+  justify-content: center;
+  align-items: center;
+  background-image: url(../assets/icons/Footer.png);
+  background-size: 100%;
+  background-color: var(--bg_darkblue_light);
+}
+
 .galerie {
   display: block;
   padding: 0 60px;
@@ -66,7 +99,7 @@ dialog::backdrop {
   border-radius: 4px;
 }
 
-.steuerung {
+.prev-next {
   width: 265px;
   display: flex;
   align-items: center;
@@ -86,7 +119,7 @@ button {
   background: var(--color-red-bg-btn);
 }
 
-.steuerung > button > img {
+.prev-next > button > img {
   height: 24px;
   width: 24px;
 }
@@ -99,7 +132,7 @@ button:focus {
   background: var(--color-red-bg-hov);
 }
 
-.schliessen {
+.close {
   height: 32px;
   width: 39px;
   align-self: flex-end;
@@ -108,11 +141,11 @@ button:focus {
   color: white;
 }
 
-.schliessen:hover {
+.close:hover {
   background-color: var(--color-sch-hov);
 }
 
-.schliessen:focus {
+.close:focus {
   background-color: var(--bg_blue_dark);
 }
 
@@ -145,6 +178,10 @@ button:focus {
   flex-direction: column;
   gap: 16px;
   background-color: var(--bg_darkblue_light);
+}
+
+.narrow-trigger {
+  display: none;
 }
 
 @media screen and (min-width: 1440px) {
@@ -182,6 +219,10 @@ button:focus {
 }
 
 @media screen and (min-width: 381px) and (max-width: 480px) {
+  .main > h1 {
+    font-size: 46px;
+  }
+
   .dialog-inhalt img {
     max-width: 330px;
   }
@@ -198,7 +239,7 @@ button:focus {
 
 @media screen and (min-width: 0px) and (max-width: 380px) {
   .main > h1 {
-    font-size: 48px;
+    font-size: 38px;
   }
 
   .galerie {
@@ -225,7 +266,7 @@ button:focus {
     max-width: 80%;
   }
 
-  .steuerung {
+  .prev-next {
     justify-content: center;
     gap: 0;
     max-width: 60%;
@@ -237,7 +278,13 @@ button:focus {
     width: 60%;
   }
 
-  #dialogbox {
+  .dialogbox {
     max-width: 80%;
+  }
+}
+
+@media screen and (max-width: 330px) {
+  .narrow-trigger {
+    display: block;
   }
 }

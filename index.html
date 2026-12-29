@@ -7,11 +7,10 @@
 
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
 
-    <script src="./JS/db.js"></script>
+    <script src="./js/db.js"></script>
     <script src="script.js" defer></script>
 
     <link rel="stylesheet" href="./css/varibles.css" />
-    <link rel="stylesheet" href="./css/basic.css" />
     <link rel="stylesheet" href="./css/fonts.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -26,16 +25,16 @@
       <div id="galerie" class="galerie"></div>
     </section>
 
-    <dialog id="dialogbox">
+    <dialog id="dialogbox" class="dialogbox">
       <header class="header-dialog">
         <div class="descript">
           <p id="descript"></p>
         </div>
-        <button class="schliessen" id="btn-close">✕</button>
+        <button class="close" id="btn-close" onchange="closeDialog()">✕</button>
       </header>
       <div class="dialog-inhalt">
         <img id="dialog-img" src="" alt="" />
-        <div class="steuerung">
+        <div class="prev-next">
           <button id="btn-prev">
             <img src="./assets/icons/Arrow-Left.png" alt="Zurück" />
           </button>
@@ -45,6 +44,13 @@
           </button>
         </div>
       </div>
+    </dialog>
+
+    <div class="narrow-trigger" aria-hidden="true"></div>
+
+    <dialog id="dialog-smal" class="dialog-smal">
+      <h2>Bildschirm zu schmal</h2>
+      <p>Ihre Auflösung entspricht nicht den Anforderungen</p>
     </dialog>
 
     <footer>
