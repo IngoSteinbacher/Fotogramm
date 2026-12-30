@@ -17,7 +17,9 @@
 
   <body onload="init()">
     <header class="header-main">
-      <img class="head-img" src="./assets/icons/Capa_1.svg" alt="Fotogramm" />
+      <div class="container">
+        <img class="head-img" src="./assets/icons/Capa_1.svg" alt="Fotogramm" />
+      </div>
     </header>
 
     <section class="main">
@@ -35,11 +37,11 @@
       <div class="dialog-index">
         <img id="dialog-img" src="" alt="" />
         <div class="prev-next">
-          <button id="btn-prev" onclick="previous()">
+          <button id="btn-prev" class="btn-prev" onclick="previous()">
             <img src="./assets/icons/Arrow-Left.png" alt="Zurück" />
           </button>
           <span id="counter">1 / 12</span>
-          <button id="btn-next" onclick="next()">
+          <button id="btn-next" class="btn.nevt" onclick="next()">
             <img src="./assets/icons/Arrow-Right.png" alt="Vorwärts" />
           </button>
         </div>
@@ -57,7 +59,7 @@
       <p>Ihre Auflösung liegt umter einer Breite von 300px .</p>
     </dialog>
 
-    <footer>
+    <footer class="footer-main">
       <div class="img-foot">
         <img src="./assets/icons/Logo.svg" alt="DA Logo" class="foot-da" />
         <img src="./assets/icons/Copyright.svg" alt="Copyright" />

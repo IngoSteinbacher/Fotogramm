@@ -20,14 +20,12 @@ body {
   padding: 40px 40px;
 }
 
-footer {
+.footer-main {
   display: flex;
-  width: 100%;
   height: var(--footer-h);
   justify-content: center;
   align-items: center;
   background-image: url(../assets/icons/Footer.png);
-  background-size: 100%;
   background-color: var(--bg_darkblue_light);
 }
 
@@ -55,9 +53,7 @@ footer {
 
 .main {
   background-color: var(--bg-color-dark);
-  padding-bottom: 128px;
   text-align: center;
-  margin-top: 80px;
 }
 
 .main > h1 {
@@ -80,6 +76,8 @@ dialog {
 
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .dialog-index {
@@ -134,7 +132,7 @@ button:focus {
 
 .close {
   height: 32px;
-  width: 39px;
+  width: 32px;
   align-self: flex-end;
   background: var(--bg_darkblue_light);
   border-radius: 50%;
@@ -198,10 +196,23 @@ button:focus {
   object-fit: contain;
 }
 
+@media screen and (min-width: 2000px) {
+  .header-main {
+    width: 100dvw;
+    padding: 40px max(40px, calc(50% - 720px));
+  }
+
+  .footer-main {
+    width: 100dvw;
+    padding-right: 40px;
+  }
+}
+
 @media screen and (min-width: 1440px) {
   .header-main {
     padding: 40px max(40px, calc(50% - 720px));
   }
+
   .main {
     padding: 0px max(20px, calc(50% - 720px));
   }
@@ -214,6 +225,10 @@ button:focus {
   dialog {
     margin: auto;
     padding: 32px 16px;
+  }
+
+  .main {
+    padding: 20px max(20px, calc(50% - 720px));
   }
 }
 
@@ -230,9 +245,17 @@ button:focus {
   .galery {
     padding: 0px 36px;
   }
+
+  .main {
+    padding: 20px max(20px, calc(50% - 720px));
+  }
 }
 
 @media screen and (min-width: 381px) and (max-width: 480px) {
+  .main {
+    padding: 20px max(20px, calc(50% - 720px));
+  }
+
   .main > h1 {
     font-size: 46px;
   }
@@ -257,6 +280,10 @@ button:focus {
 }
 
 @media screen and (min-width: 0px) and (max-width: 380px) {
+  .main {
+    padding: 20px max(20px, calc(50% - 720px));
+  }
+
   .main > h1 {
     font-size: 38px;
   }
@@ -282,19 +309,25 @@ button:focus {
   .header-dialog {
     flex-direction: row;
     gap: 0;
-    max-width: 85%;
   }
 
   .prev-next {
     justify-content: center;
-    gap: 5;
-    max-width: 90%;
     font-size: 16px;
+  }
+
+  .prev-next > button > img {
+    height: 16px;
+    width: 16px;
+  }
+
+  .prev-next > button {
+    height: 40px;
+    width: 40px;
   }
 
   .descript {
     font-size: 16px;
-    width: 60%;
   }
 
   .dialogbox {
