@@ -9,6 +9,9 @@ body {
   justify-content: center;
   background-color: var(--bg-color-dark);
   height: var(--body-h);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
 }
 
 .header-main {
@@ -19,9 +22,6 @@ body {
 
 footer {
   display: flex;
-  position: fixed;
-  bottom: 0;
-  left: 0;
   width: 100%;
   height: var(--footer-h);
   justify-content: center;
@@ -288,7 +288,7 @@ button:focus {
   .prev-next {
     justify-content: center;
     gap: 5;
-    max-width: 80%;
+    max-width: 90%;
     font-size: 16px;
   }
 
@@ -307,7 +307,7 @@ button:focus {
   }
 }
 
-@media screen and (max-width: 330px) {
+@media screen and (max-width: 300px) {
   .dialog-smal {
     display: flex;
   }

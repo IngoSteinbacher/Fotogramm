@@ -8,7 +8,7 @@ const count = document.getElementById("counter");
 const dialogCaption = document.getElementById("descript");
 const galeryImg = galery.getElementsByTagName("img");
 const narrowDialog = document.getElementById('dialog-smal');
-const mediaQuery = window.matchMedia('(max-width: 330px)');
+const mediaQuery = window.matchMedia('(max-width: 300px)');
 
 let currentIndex = 0;
 let htmlOutput = "";
