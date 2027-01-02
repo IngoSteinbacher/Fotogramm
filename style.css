@@ -14,6 +14,12 @@ body {
   min-height: 100dvh;
 }
 
+header,
+footer {
+  width: 100dvw;
+  box-sizing: border-box;
+}
+
 .header-main {
   background-color: var(--bg_darkblue_light);
   height: var(--header-h);
@@ -194,18 +200,6 @@ button:focus {
 .dialog-smal > img {
   background-color: var(--bg-color-dark);
   object-fit: contain;
-}
-
-@media screen and (min-width: 2000px) {
-  .header-main {
-    width: 100dvw;
-    padding: 40px max(40px, calc(50% - 720px));
-  }
-
-  .footer-main {
-    width: 100dvw;
-    padding-right: 40px;
-  }
 }
 
 @media screen and (min-width: 1440px) {
